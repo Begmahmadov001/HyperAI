@@ -16,6 +16,6 @@ export default async function handler(req, res) {
     }),
   });
   const data = await r.json();
-  const reply = data.content?.map(c => c.text || "").join("") || "Javob olinmadi.";
-  res.status(r.ok ? 200 : 502).json({ reply });
-                                  }
+  
+  const reply = data.content?.map(c => c.text || "").join("") || "Xato: " + JSON.stringify(data.error || data);
+  res.status(200).json({ reply });
